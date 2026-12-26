@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>अगम - अपना गाँव महान</title>
+<style>
+:root {
+--primary: #1a56db;
+--primary-dark: #103ea3;
+--accent: #f59e0b;
+--bg: #f1f5f9;
+--card: #ffffff;
+--text: #1e293b;
+--muted: #64748b;
+--border: #e2e8f0;
+--success: #16a34a;
+--danger: #dc2626;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Noto Sans Devanagari', 'Segoe UI', Roboto, Arial, sans-serif;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+background: #cbd5e1;
+display: flex;
+justify-content: center;
+min-height: 100vh;
+}
+
+.app-container {
+width: 100%;
+max-width: 440px;
+background: var(--bg);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+position: relative;
+box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+overflow-x: hidden;
+}
+
+/* Live Scrolling Notice Ticker (Works smoothly on all mobile browsers) */
+.notice-bar {
+background: #fef3c7;
+color: #92400e;
+padding: 8px 0;
+font-size: 13px;
+border-bottom: 1px solid #fde68a;
+font-weight: 600;
+overflow: hidden;
+white-space: nowrap;
+position: relative;
+width: 100%;
+}
+
+.notice-track {
+display: inline-block;
+padding-left: 100%;
+animation: liveScroll 18s linear infinite;
+}
+
+@keyframes liveScroll {
+0% { transform: translateX(0); }
+100% { transform: translateX(-100%); }
+}
+
+/* Auth Screen (Login / Sign Up / Admin) */
+.auth-screen {
+min-height: 100vh;
+background: linear-gradient(160deg, #0f172a, #1e3a8a);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+color: #fff;
+}
+
+.auth-body {
+flex: 1;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 20px;
+}
+
+.auth-brand {
+text-align: center;
+margin-bottom: 20px;
+}
+
+.auth-brand h1 {
+font-size: 32px;
+color: #fde047;
+letter-spacing: 1px;
+}
+
+.auth-brand p {
+font-size: 14px;
+color: #e2e8f0;
+margin-top: 4px;
+}
+
+.auth-card {
+background: #fff;
+color: var(--text);
+border-radius: 16px;
+padding: 18px;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.auth-tabs {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 6px;
+background: #f1f5f9;
+padding: 5px;
+border-radius: 10px;
+margin-bottom: 16px;
+}
+
+.auth-tab {
+border: none;
+background: transparent;
+padding: 8px 4px;
+border-radius: 8px;
+font-size: 12px;
+font-weight: 700;
+color: var(--muted);
+cursor: pointer;
+}
+
+.auth-tab.active {
+background: var(--primary);
+color: #fff;
+}
+
+.auth-form {
+display: none;
+}
+
+.auth-form.active {
+display: block;
+}
+
+.divider-text {
+text-align: center;
+font-size: 12px;
+color: var(--muted);
+margin: 14px 0 10px;
+position: relative;
+}
+
+.divider-text::before,
+.divider-text::after {
+content: '';
+position: absolute;
+top: 50%;
+width: 34%;
+height: 1px;
+background: var(--border);
+}
+
+.divider-text::before { left: 0; }
+.divider-text::after { right: 0; }
+
+.btn-enter {
+width: 100%;
+padding: 11px;
+border: 2px solid var(--success);
+border-radius: 8px;
+font-size: 14px;
+font-weight: 700;
+background: #f0fdf4;
+color: var(--success);
+cursor: pointer;
+}
+
+.btn-enter:active {
+background: #dcfce7;
+}
+
+.hint-box {
+background: #eff6ff;
+border: 1px solid #bfdbfe;
+color: #1e40af;
+font-size: 12px;
+padding: 8px 10px;
+border-radius: 8px;
+margin-bottom: 12px;
+line-height: 1.4;
+}
+
+/* Main App Shell */
+.main-app {
+display: none;
+flex-direction: column;
+min-height: 100vh;
+}
+
+/* Header */
+.header {
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: #fff;
+padding: 12px 14px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-left {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.icon-btn {
+background: transparent;
+border: none;
+color: #fff;
+font-size: 22px;
+width: 36px;
+height: 36px;
+border-radius: 50%;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.icon-btn:active {
+background: rgba(255, 255, 255, 0.2);
+}
+
+.brand h1 {
+font-size: 19px;
+line-height: 1.1;
+font-weight: 700;
+letter-spacing: 0.5px;
+}
+
+.brand p {
+font-size: 11px;
+color: #fde68a;
+font-weight: 500;
+}
+
+.header-right {
+display: flex;
+align-items: center;
+gap: 4px;
+position: relative;
+}
+
+/* 3-Dot Dropdown */
+.dropdown-menu {
+position: absolute;
+top: 44px;
+right: 0;
+background: #fff;
+color: var(--text);
+width: 195px;
+border-radius: 10px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+display: none;
+flex-direction: column;
+overflow: hidden;
+z-index: 200;
+border: 1px solid var(--border);
+}
+
+.dropdown-menu.show {
+display: flex;
+}
+
+.dropdown-menu button {
+background: none;
+border: none;
+padding: 12px 14px;
+text-align: left;
+font-size: 14px;
+color: var(--text);
+cursor: pointer;
+border-bottom: 1px solid var(--border);
+}
+
+.dropdown-menu button:last-child {
+border-bottom: none;
+}
+
+.dropdown-menu button:active {
+background: #f1f5f9;
+}
+
+/* Side Drawer */
+.drawer-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.5);
+z-index: 300;
+display: none;
+}
+
+.drawer-overlay.show {
+display: block;
+}
+
+.drawer {
+position: fixed;
+top: 0;
+left: -280px;
+width: 270px;
+height: 100%;
+background: #fff;
+z-index: 310;
+transition: left 0.25s ease;
+display: flex;
+flex-direction: column;
+box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.drawer.show {
+left: 0;
+}
+
+.drawer-header {
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: #fff;
+padding: 20px 16px;
+}
+
+.drawer-header h2 {
+font-size: 20px;
+}
+
+.drawer-header p {
+font-size: 12px;
+color: #fde68a;
+margin-top: 2px;
+}
+
+.drawer-user {
+margin-top: 8px;
+font-size: 12px;
+background: rgba(255, 255, 255, 0.15);
+padding: 5px 8px;
+border-radius: 6px;
+}
+
+.drawer-links {
+padding: 10px 0;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+}
+
+.drawer-links button {
+background: none;
+border: none;
+padding: 12px 18px;
+text-align: left;
+font-size: 15px;
+color: var(--text);
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.drawer-links button:active {
+background: #f1f5f9;
+}
+
+/* Main Content */
+.main-content {
+flex: 1;
+padding: 14px;
+padding-bottom: 78px;
+}
+
+.tab-section {
+display: none;
+}
+
+.tab-section.active {
+display: block;
+}
+
+.card {
+background: var(--card);
+border-radius: 14px;
+padding: 15px;
+margin-bottom: 14px;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+border: 1px solid var(--border);
+}
+
+.card-title {
+font-size: 16px;
+font-weight: 700;
+color: var(--primary-dark);
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+/* Banner */
+.hero-banner {
+background: linear-gradient(135deg, #0f172a, #1e3a8a);
+color: #fff;
+border-radius: 14px;
+padding: 18px 15px;
+margin-bottom: 14px;
+text-align: center;
+}
+
+.hero-banner h2 {
+font-size: 18px;
+color: #fde047;
+margin-bottom: 6px;
+}
+
+.hero-banner p {
+font-size: 13px;
+line-height: 1.5;
+color: #e2e8f0;
+}
+
+/* Fund Summary Grid */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+text-align: center;
+}
+
+.stat-box {
+background: #f8fafc;
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 10px 6px;
+}
+
+.stat-box .label {
+font-size: 11px;
+color: var(--muted);
+margin-bottom: 4px;
+}
+
+.stat-box .val {
+font-size: 15px;
+font-weight: 700;
+color: var(--text);
+}
+
+.stat-box.total .val { color: var(--primary); }
+.stat-box.expense .val { color: var(--danger); }
+.stat-box.balance .val { color: var(--success); }
+
+/* Quick Action Grid */
+.quick-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+
+.quick-btn {
+background: #f8fafc;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 14px 10px;
+text-align: center;
+cursor: pointer;
+color: var(--text);
+font-size: 14px;
+font-weight: 600;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+}
+
+.quick-btn:active {
+background: #e2e8f0;
+}
+
+.quick-btn .emoji {
+font-size: 24px;
+}
+
+/* Lists */
+.list-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 10px 0;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+
+.list-item:last-child {
+border-bottom: none;
+}
+
+.badge {
+background: #dbeafe;
+color: var(--primary-dark);
+padding: 3px 8px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 600;
+}
+
+/* Forms */
+.form-group {
+margin-bottom: 12px;
+}
+
+.form-group label {
+display: block;
+font-size: 13px;
+font-weight: 600;
+margin-bottom: 5px;
+color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+width: 100%;
+padding: 10px 12px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font-size: 14px;
+outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+border-color: var(--primary);
+}
+
+.btn {
+width: 100%;
+padding: 11px;
+border: none;
+border-radius: 8px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.btn-primary {
+background: var(--primary);
+color: #fff;
+}
+
+.btn-success {
+background: var(--success);
+color: #fff;
+}
+
+.btn-danger {
+background: var(--danger);
+color: #fff;
+margin-top: 8px;
+}
+
+.admin-only {
+display: none;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+position: fixed;
+bottom: 0;
+width: 100%;
+max-width: 440px;
+background: #fff;
+border-top: 1px solid var(--border);
+display: flex;
+justify-content: space-around;
+padding: 8px 0 6px;
+z-index: 100;
+}
+
+.nav-item {
+background: none;
+border: none;
+display: flex;
+flex-direction: column;
+align-items: center;
+font-size: 11px;
+color: var(--muted);
+cursor: pointer;
+gap: 3px;
+flex: 1;
+}
+
+.nav-item .nav-icon {
+font-size: 20px;
+}
+
+.nav-item.active {
+color: var(--primary);
+font-weight: 700;
+}
+
+/* Modal */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.55);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 400;
+}
+
+.modal-overlay.show {
+display: flex;
+}
+
+.modal-box {
+background: #fff;
+width: 100%;
+max-width: 380px;
+border-radius: 14px;
+padding: 18px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-box h3 {
+color: var(--primary-dark);
+margin-bottom: 10px;
+font-size: 17px;
+}
+
+.modal-box p {
+font-size: 13px;
+line-height: 1.6;
+color: var(--text);
+margin-bottom: 14px;
+}
+
+.toast {
+position: fixed;
+bottom: 76px;
+left: 50%;
+transform: translateX(-50%);
+background: #1e293b;
+color: #fff;
+padding: 9px 16px;
+border-radius: 24px;
+font-size: 13px;
+display: none;
+z-index: 500;
+white-space: nowrap;
+}
+
+.toast.show {
+display: block;
+}
+</style>
+</head>
+<body>
+<div class="app-container">
+
+<!-- LOGIN / SIGNUP / ADMIN SCREEN -->
+<div class="auth-screen" id="authScreen">
+<!-- Live Scrolling Notice on Auth Screen -->
+<div class="notice-bar">
+<div class="notice-track" id="authNoticeText">
+📢 सूचना: कक्षा 5 एवं 8 की वार्षिक प्रतियोगी परीक्षा के पंजीकरण शीघ्र प्रारंभ होंगे। हर गाँव के टॉप 3 विजेताओं को पुरस्कृत किया जाएगा।
+</div>
+</div>
+
+<div class="auth-body">
+<div class="auth-brand">
+<h1>अगम (AGAM)</h1>
+<p>अपना गाँव महान — ग्रामीण शिक्षा एवं विकास संगठन</p>
+</div>
+
+<div class="auth-card">
+<div class="auth-tabs">
+<button class="auth-tab active" onclick="switchAuthTab('login', this)">लॉगिन</button>
+<button class="auth-tab" onclick="switchAuthTab('signup', this)">नया खाता</button>
+<button class="auth-tab" onclick="switchAuthTab('admin', this)">एडमिन/स्टाफ</button>
+</div>
+
+<!-- Member Login -->
+<div class="auth-form active" id="auth-login">
+<div class="form-group">
+<label>मोबाइल नंबर</label>
+<input type="tel" id="loginPhone" placeholder="10 अंकों का मोबाइल नंबर" />
+</div>
+<div class="form-group">
+<label>पासवर्ड</label>
+<input type="password" id="loginPass" placeholder="पासवर्ड डालें" />
+</div>
+<button class="btn btn-primary" onclick="memberLogin()">लॉगिन करें</button>
+</div>
+
+<!-- Sign Up -->
+<div class="auth-form" id="auth-signup">
+<div class="form-group">
+<label>आपका पूरा नाम</label>
+<input type="text" id="suName" placeholder="नाम लिखें" />
+</div>
+<div class="form-group">
+<label>मोबाइल नंबर</label>
+<input type="tel" id="suPhone" placeholder="10 अंकों का नंबर" />
+</div>
+<div class="form-group">
+<label>गाँव का नाम</label>
+<input type="text" id="suVillage" placeholder="जैसे: जलालपुर चिरगुवाँ" />
+</div>
+<div class="form-group">
+<label>नया पासवर्ड बनाएँ</label>
+<input type="password" id="suPass" placeholder="कम से कम 4 अंक" />
+</div>
+<button class="btn btn-success" onclick="memberSignup()">खाता बनाएँ (Sign Up)</button>
+</div>
+
+<!-- Admin / Staff Login -->
+<div class="auth-form" id="auth-admin">
+<div class="hint-box">
+<strong>डेमो के लिए:</strong> यूज़र आईडी: <b>admin</b> | पासवर्ड: <b>1234</b>
+</div>
+<div class="form-group">
+<label>एडमिन / स्टाफ आईडी</label>
+<input type="text" id="adminUser" placeholder="यूज़र आईडी डालें" />
+</div>
+<div class="form-group">
+<label>पासवर्ड</label>
+<input type="password" id="adminPass" placeholder="पासवर्ड डालें" />
+</div>
+<button class="btn btn-primary" onclick="adminLogin()">एडमिन लॉगिन करें</button>
+</div>
+
+<!-- Direct Enter Button (Without Login) -->
+<div class="divider-text">या</div>
+<button class="btn-enter" onclick="guestEnter()">सीधे अंदर जाएँ (इंटर)</button>
+</div>
+</div>
+</div>
+
+<!-- MAIN APP -->
+<div class="main-app" id="mainApp">
+<!-- Header -->
+<header class="header">
+<div class="header-left">
+<button class="icon-btn" onclick="toggleDrawer()" aria-label="मेन्यू">☰</button>
+<div class="brand">
+<h1>अगम</h1>
+<p>अपना गाँव महान</p>
+</div>
+</div>
+<div class="header-right">
+<button class="icon-btn" onclick="openHelp()" aria-label="सहायता">?</button>
+<button class="icon-btn" onclick="toggleDropdown()" aria-label="अधिक विकल्प">⋮</button>
+<div class="dropdown-menu" id="threeDotMenu">
+<button onclick="openTab('member'); toggleDropdown();">👤 मेरी सदस्यता</button>
+<button class="admin-only" onclick="openTab('adminPanel'); toggleDropdown();">⚙️ एडमिन पैनल</button>
+<button onclick="openTab('suggestion'); toggleDropdown();">💡 सुझाव / शिकायत</button>
+<button onclick="openHelp(); toggleDropdown();">❓ ऐप सहायता</button>
+<button onclick="showToast('ऐप लिंक कॉपी हो गया है!'); toggleDropdown();">🔗 ऐप शेयर करें</button>
+<button onclick="openAbout(); toggleDropdown();">ℹ️ संस्था परिचय</button>
+<button onclick="logout(); toggleDropdown();" style="color:#dc2626; font-weight:700;">🚪 लॉगिन पेज पर जाएँ</button>
+</div>
+</div>
+</header>
+
+<!-- Live Scrolling Notice inside App -->
+<div class="notice-bar">
+<div class="notice-track" id="appNoticeText">
+📢 सूचना: कक्षा 5 एवं 8 की वार्षिक प्रतियोगी परीक्षा के पंजीकरण शीघ्र प्रारंभ होंगे। हर गाँव के टॉप 3 विजेताओं को पुरस्कृत किया जाएगा।
+</div>
+</div>
+
+<!-- Side Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<nav class="drawer" id="sideDrawer">
+<div class="drawer-header">
+<h2>अगम (AGAM)</h2>
+<p>अपना गाँव महान</p>
+<div class="drawer-user" id="drawerUserInfo">उपयोगकर्ता: अतिथि</div>
+</div>
+<div class="drawer-links">
+<button onclick="openTab('home'); toggleDrawer();">🏠 मुख्य पृष्ठ (होम)</button>
+<button onclick="openTab('fund'); toggleDrawer();">💰 फंड और खर्च का हिसाब</button>
+<button onclick="openTab('exam'); toggleDrawer();">📝 प्रतियोगी परीक्षा (कक्षा 5 व 8)</button>
+<button onclick="openTab('team'); toggleDrawer();">👥 हमारे गाँव की टीम</button>
+<button onclick="openTab('member'); toggleDrawer();">✅ सदस्यता (जुड़ें / छोड़ें)</button>
+<button onclick="openTab('suggestion'); toggleDrawer();">📩 सुझाव व शिकायत बॉक्स</button>
+<button class="admin-only" onclick="openTab('adminPanel'); toggleDrawer();">⚙️ एडमिन / स्टाफ पैनल</button>
+<button onclick="openHelp(); toggleDrawer();">❓ सहायता (Help)</button>
+<button onclick="openAbout(); toggleDrawer();">ℹ️ संस्था के बारे में</button>
+<button onclick="logout(); toggleDrawer();" style="color:#dc2626; font-weight:700;">🚪 लॉगिन पेज पर जाएँ</button>
+</div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+<!-- HOME TAB -->
+<section id="tab-home" class="tab-section active">
+<div class="hero-banner">
+<h2>ग्रामीण शिक्षा एवं विकास संगठन</h2>
+<p>जलालपुर चिरगुवाँ व आसपास के गाँवों की अपनी टीम — पारदर्शिता, शिक्षा और एकजुटता के साथ।</p>
+</div>
+
+<div class="card">
+<div class="card-title">💰 सामूहिक फंड स्थिति</div>
+<div class="stats-grid">
+<div class="stat-box total">
+<div class="label">कुल जमा</div>
+<div class="val" id="homeTotal">₹0</div>
+</div>
+<div class="stat-box expense">
+<div class="label">कुल खर्च</div>
+<div class="val" id="homeExpense">₹0</div>
+</div>
+<div class="stat-box balance">
+<div class="label">शेष राशि</div>
+<div class="val" id="homeBalance">₹0</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">⚡ त्वरित सेवाएँ</div>
+<div class="quick-grid">
+<button class="quick-btn" onclick="openTab('exam')">
+<span class="emoji">📝</span>
+<span>परीक्षा फॉर्म (5 व 8)</span>
+</button>
+<button class="quick-btn" onclick="openTab('fund')">
+<span class="emoji">📊</span>
+<span>हिसाब देखें</span>
+</button>
+<button class="quick-btn" onclick="openTab('member')">
+<span class="emoji">🤝</span>
+<span>सदस्य बनें</span>
+</button>
+<button class="quick-btn" onclick="openTab('team')">
+<span class="emoji">👥</span>
+<span>गाँव की टीम</span>
+</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">📌 मुख्य सूचना पट्ट</div>
+<div class="list-item">
+<span>वार्षिक परीक्षा की तैयारी बैठक</span>
+<span class="badge">शीघ्र</span>
+</div>
+<div class="list-item">
+<span>कक्षा 5 एवं 8 का सिलेबस अपलोड</span>
+<span class="badge">नया</span>
+</div>
+<div class="list-item">
+<span>संस्था पंजीकरण प्रक्रिया जारी</span>
+<span class="badge">अपडेट</span>
+</div>
+</div>
+</section>
+
+<!-- FUND TAB -->
+<section id="tab-fund" class="tab-section">
+<div class="card">
+<div class="card-title">💰 संस्था फंड और खर्च का विवरण</div>
+<p style="font-size:13px; color:#475569; margin-bottom:12px;">
+पूर्ण पारदर्शिता के लिए संस्था के कुल जमा फंड और किए गए प्रत्येक खर्च का सामूहिक हिसाब यहाँ उपलब्ध रहेगा।
+</p>
+<div class="stats-grid" style="margin-bottom:14px;">
+<div class="stat-box total">
+<div class="label">कुल जमा</div>
+<div class="val" id="fundTotal">₹0</div>
+</div>
+<div class="stat-box expense">
+<div class="label">कुल खर्च</div>
+<div class="val" id="fundExpense">₹0</div>
+</div>
+<div class="stat-box balance">
+<div class="label">शेष राशि</div>
+<div class="val" id="fundBalance">₹0</div>
+</div>
+</div>
+<div class="card-title" style="font-size:14px;">हाल के खर्च</div>
+<div id="expenseList">
+<p style="font-size:13px; color:#64748b;">अभी कोई खर्च दर्ज नहीं किया गया है।</p>
+</div>
+</div>
+</section>
+
+<!-- EXAM TAB -->
+<section id="tab-exam" class="tab-section">
+<div class="card">
+<div class="card-title">📝 वार्षिक प्रतियोगी परीक्षा</div>
+<p style="font-size:13px; line-height:1.5; color:#334155; margin-bottom:10px;">
+प्रत्येक गाँव के <strong>कक्षा 5</strong> और <strong>कक्षा 8</strong> के विद्यार्थियों के लिए वार्षिक प्रतियोगी परीक्षा आयोजित की जाएगी। हर गाँव के टॉप 3 विजेताओं को पुरस्कृत किया जाएगा।
+</p>
+<div class="list-item"><span>पात्र कक्षाएँ</span><strong>कक्षा 5 एवं कक्षा 8</strong></div>
+<div class="list-item"><span>पुरस्कार</span><strong>हर गाँव से टॉप 3 (दोनों वर्ग)</strong></div>
+<div class="list-item"><span>परीक्षा तिथि</span><span class="badge">घोषणा शीघ्र</span></div>
+</div>
+</section>
+
+<!-- TEAM TAB -->
+<section id="tab-team" class="tab-section">
+<div class="card">
+<div class="card-title">👥 हमारे गाँव की टीम (स्टाफ)</div>
+<p style="font-size:13px; color:#475569; margin-bottom:10px;">
+इस संस्था और ऐप का पूरा संचालन अपने ही गाँव के लोगों द्वारा किया जाएगा।
+</p>
+<div class="list-item"><span>संस्थापक / समन्वयक</span><strong>रानू पाल</strong></div>
+<div class="list-item"><span>क्षेत्र</span><strong>जलालपुर चिरगुवाँ व आसपास</strong></div>
+<div class="list-item"><span>संपर्क</span><strong>7897013442</strong></div>
+</div>
+</section>
+
+<!-- MEMBER TAB -->
+<section id="tab-member" class="tab-section">
+<div class="card">
+<div class="card-title">✅ सदस्यता (जुड़ें या छोड़ें)</div>
+<p style="font-size:13px; color:#475569; margin-bottom:12px;">
+कोई भी व्यक्ति अपनी इच्छा से सदस्यता ले सकता है और जब चाहे उसे छोड़ सकता है।
+</p>
+<div class="form-group">
+<label>आपका नाम</label>
+<input type="text" id="memberName" placeholder="पूरा नाम लिखें" />
+</div>
+<div class="form-group">
+<label>मोबाइल नंबर</label>
+<input type="tel" id="memberPhone" placeholder="10 अंकों का नंबर" />
+</div>
+<div class="form-group">
+<label>गाँव का नाम</label>
+<input type="text" id="memberVillage" placeholder="जैसे: जलालपुर चिरगुवाँ" />
+</div>
+<button class="btn btn-primary" onclick="joinMembership()">सदस्यता लें</button>
+<button class="btn btn-danger" onclick="leaveMembership()">सदस्यता छोड़ें</button>
+</div>
+</section>
+
+<!-- SUGGESTION TAB -->
+<section id="tab-suggestion" class="tab-section">
+<div class="card">
+<div class="card-title">📩 सुझाव एवं शिकायत बॉक्स</div>
+<div class="form-group">
+<label>आपका नाम (वैकल्पिक)</label>
+<input type="text" id="sugName" placeholder="नाम लिखें" />
+</div>
+<div class="form-group">
+<label>आपका सुझाव या शिकायत</label>
+<textarea id="sugText" rows="4" placeholder="अपनी बात यहाँ लिखें..."></textarea>
+</div>
+<button class="btn btn-primary" onclick="submitSuggestion()">संदेश भेजें</button>
+</div>
+</section>
+
+<!-- ADMIN PANEL TAB -->
+<section id="tab-adminPanel" class="tab-section">
+<div class="card">
+<div class="card-title">⚙️ एडमिन / स्टाफ नियंत्रण पैनल</div>
+<div class="form-group">
+<label>कुल जमा फंड अपडेट करें (₹)</label>
+<input type="number" id="adminTotalInput" placeholder="जैसे: 15000" />
+</div>
+<div class="form-group">
+<label>कुल खर्च अपडेट करें (₹)</label>
+<input type="number" id="adminExpenseInput" placeholder="जैसे: 5000" />
+</div>
+<div class="form-group">
+<label>नया लाइव सूचना पट्ट (Notice) लिखें</label>
+<textarea id="adminNoticeInput" rows="2" placeholder="यहाँ नई सूचना लिखें..."></textarea>
+</div>
+<button class="btn btn-primary" onclick="updateAdminData()">डेटा अपडेट करें</button>
+</div>
+</section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+<button class="nav-item active" onclick="openTab('home')" id="nav-home">
+<span class="nav-icon">🏠</span><span>होम</span>
+</button>
+<button class="nav-item" onclick="openTab('fund')" id="nav-fund">
+<span class="nav-icon">💰</span><span>फंड</span>
+</button>
+<button class="nav-item" onclick="openTab('exam')" id="nav-exam">
+<span class="nav-icon">📝</span><span>परीक्षा</span>
+</button>
+<button class="nav-item" onclick="openTab('team')" id="nav-team">
+<span class="nav-icon">👥</span><span>टीम</span>
+</button>
+<button class="nav-item" onclick="openTab('member')" id="nav-member">
+<span class="nav-icon">👤</span><span>सदस्यता</span>
+</button>
+</nav>
+</div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal-overlay" id="helpModal" onclick="closeModals(event)">
+<div class="modal-box">
+<h3>❓ सहायता केंद्र (Help)</h3>
+<p>
+• किसी भी समस्या या जानकारी के लिए <strong>रानू पाल (7897013442)</strong> से संपर्क करें।<br/>
+• आप <strong>सदस्यता</strong> टैब से कभी भी जुड़ सकते हैं या छोड़ सकते हैं।<br/>
+• संस्था से जुड़े सुझाव आप <strong>सुझाव बॉक्स</strong> में भेज सकते हैं।
+</p>
+<button class="btn btn-primary" onclick="document.getElementById('helpModal').classList.remove('show')">बंद करें</button>
+</div>
+</div>
+
+<!-- About Modal -->
+<div class="modal-overlay" id="aboutModal" onclick="closeModals(event)">
+<div class="modal-box">
+<h3>ℹ️ संस्था परिचय — अगम</h3>
+<p>
+<strong>अगम (अपना गाँव महान)</strong> एक ग्रामीण शिक्षा और विकास पहल है। इसका उद्देश्य अपने गाँव की टीम के सहयोग से कक्षा 5 एवं 8 के विद्यार्थियों के लिए वार्षिक प्रतियोगी परीक्षा आयोजित करना और पूर्ण पारदर्शिता के साथ शिक्षा को बढ़ावा देना है।
+</p>
+<button class="btn btn-primary" onclick="document.getElementById('aboutModal').classList.remove('show')">बंद करें</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentUserRole = 'guest';
+
+function switchAuthTab(tab, btn) {
+document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+document.getElementById('auth-' + tab).classList.add('active');
+}
+
+function enterApp(displayName, role) {
+currentUserRole = role;
+document.getElementById('authScreen').style.display = 'none';
+document.getElementById('mainApp').style.display = 'flex';
+
+let roleLabel = '👤 अतिथि: ';
+if (role === 'admin') roleLabel = '🛡️ एडमिन/स्टाफ: ';
+else if (role === 'member') roleLabel = '👤 सदस्य: ';
+
+document.getElementById('drawerUserInfo').innerText = roleLabel + displayName;
+
+document.querySelectorAll('.admin-only').forEach(el => {
+el.style.display = (role === 'admin') ? 'flex' : 'none';
+});
+openTab('home');
+showToast('स्वागत है, ' + displayName + '!');
+}
+
+function guestEnter() {
+enterApp('बिना लॉगिन', 'guest');
+}
+
+function memberLogin() {
+const phone = document.getElementById('loginPhone').value.trim();
+const pass = document.getElementById('loginPass').value.trim();
+if (!phone || !pass) {
+showToast('कृपया मोबाइल नंबर और पासवर्ड भरें');
+return;
+}
+enterApp(phone, 'member');
+}
+
+function memberSignup() {
+const name = document.getElementById('suName').value.trim();
+const phone = document.getElementById('suPhone').value.trim();
+const pass = document.getElementById('suPass').value.trim();
+if (!name || !phone || !pass) {
+showToast('कृपया सभी ज़रूरी जानकारी भरें');
+return;
+}
+enterApp(name, 'member');
+}
+
+function adminLogin() {
+const user = document.getElementById('adminUser').value.trim();
+const pass = document.getElementById('adminPass').value.trim();
+if (user === 'admin' && pass === '1234') {
+enterApp('एडमिन (रानू पाल)', 'admin');
+} else {
+showToast('गलत एडमिन आईडी या पासवर्ड!');
+}
+}
+
+function logout() {
+document.getElementById('mainApp').style.display = 'none';
+document.getElementById('authScreen').style.display = 'flex';
+showToast('लॉगिन पेज खुल गया है।');
+}
+
+function updateAdminData() {
+const total = parseInt(document.getElementById('adminTotalInput').value, 10);
+const expense = parseInt(document.getElementById('adminExpenseInput').value, 10);
+const notice = document.getElementById('adminNoticeInput').value.trim();
+
+if (!isNaN(total) && !isNaN(expense)) {
+const balance = total - expense;
+document.getElementById('homeTotal').innerText = '₹' + total;
+document.getElementById('homeExpense').innerText = '₹' + expense;
+document.getElementById('homeBalance').innerText = '₹' + balance;
+document.getElementById('fundTotal').innerText = '₹' + total;
+document.getElementById('fundExpense').innerText = '₹' + expense;
+document.getElementById('fundBalance').innerText = '₹' + balance;
+}
+if (notice) {
+const formatted = '📢 सूचना: ' + notice;
+document.getElementById('appNoticeText').innerText = formatted;
+document.getElementById('authNoticeText').innerText = formatted;
+}
+showToast('डेटा और लाइव सूचना अपडेट हो गई!');
+}
+
+function openTab(tabName) {
+document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+const target = document.getElementById('tab-' + tabName);
+if (target) target.classList.add('active');
+
+document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+const navBtn = document.getElementById('nav-' + tabName);
+if (navBtn) navBtn.classList.add('active');
+}
+
+function toggleDrawer() {
+document.getElementById('sideDrawer').classList.toggle('show');
+document.getElementById('drawerOverlay').classList.toggle('show');
+}
+
+function toggleDropdown() {
+document.getElementById('threeDotMenu').classList.toggle('show');
+}
+
+function openHelp() {
+document.getElementById('helpModal').classList.add('show');
+}
+
+function openAbout() {
+document.getElementById('aboutModal').classList.add('show');
+}
+
+function closeModals(e) {
+if (e.target.classList.contains('modal-overlay')) {
+e.target.classList.remove('show');
+}
+}
+
+function showToast(msg) {
+const t = document.getElementById('toast');
+t.innerText = msg;
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function joinMembership() {
+const name = document.getElementById('memberName').value.trim();
+const phone = document.getElementById('memberPhone').value.trim();
+if (!name || !phone) {
+showToast('कृपया नाम और मोबाइल नंबर भरें');
+return;
+}
+showToast('धन्यवाद ' + name + ', सदस्यता अनुरोध दर्ज हुआ!');
+}
+
+function leaveMembership() {
+showToast('सदस्यता छोड़ने का अनुरोध दर्ज कर लिया गया।');
+}
+
+function submitSuggestion() {
+const text = document.getElementById('sugText').value.trim();
+if (!text) {
+showToast('कृपया अपना सुझाव लिखें');
+return;
+}
+document.getElementById('sugText').value = '';
+showToast('आपका सुझाव सफलतापूर्वक भेज दिया गया!');
+}
+
+window.addEventListener('click', (e) => {
+if (!e.target.closest('.header-right')) {
+document.getElementById('threeDotMenu').classList.remove('show');
+}
+});
+</script>
+</body>
+</html>
